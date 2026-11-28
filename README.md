@@ -1,3 +1,5 @@
+<p align="center"><a href="https://www.brickable.fun"><img src="brand/readme-banner.jpg" alt="Brickable" width="100%" /></a></p>
+
 # Brickable
 
 A marketplace for sealed LEGO sets on Robinhood Chain, settled in USDG.
