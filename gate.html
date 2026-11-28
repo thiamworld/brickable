@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" class="gated">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Brickable | Turn LEGO® sets into liquid RWAs</title>
+<meta name="description" content="Brickable unlocks liquidity for LEGO and construction sets. Vaulted, tokenized, tradable on-chain." />
+<meta property="og:title" content="Brickable | Turn LEGO® sets into liquid RWAs" />
+<meta property="og:description" content="Brickable unlocks liquidity for LEGO and construction sets. Vaulted, tokenized, tradable on-chain." />
+<meta property="og:url" content="https://www.brickable.fun/" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://www.brickable.fun/og.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Brickable" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://www.brickable.fun/og.png?v=1" />
+<link rel="icon" href="/favicon.png?v=11" type="image/png" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&family=Titan+One&display=swap" rel="stylesheet" />
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("bv-theme")||"light"}catch{document.documentElement.dataset.theme="light"}</script>
+<link rel="stylesheet" href="/styles.css?v=136" />
+<style>
+  .gate-slots { min-height: 64px; flex-wrap: wrap; justify-content: center; max-width: 760px; }
+  .gate-slots:empty::before { content: "Enter the access code"; color: var(--muted); font: 500 13px var(--mono, monospace); letter-spacing: .14em; text-transform: uppercase; align-self: center; }
+  .gate-bricks { max-width: 720px; }
+  .gate-box { width: min(820px, 100%); }
+  .gate-row { display: flex; justify-content: center; gap: 6px; flex-wrap: nowrap; width: 100%; }
+  .gate-row .gbrick, .gate-slots .slot { width: min(64px, calc((100vw - 40px - 54px) / 10)) !important; height: auto !important; aspect-ratio: 64 / 56; }
+  .gate-slots { gap: 4px !important; }
+  .gate-bricks { flex-direction: column; align-items: center; gap: 12px; }
+  .gate-tools { display: flex; gap: 10px; justify-content: center; margin-top: 6px; }
+  .gate.ready .gate-enter { opacity: 1; transform: none; pointer-events: auto; }
+  .gate-enter { margin-top: 0; }
+  .gate-msg { min-height: 20px; font-size: 14px; color: var(--muted); }
+  .gate-msg.err { color: #d0211c; }
+  .gate .gbrick.tap { transform: translateY(2px) scale(.94); }
+</style>
+</head>
+<body>
+<div id="gate" class="gate" role="dialog" aria-modal="true" aria-label="Enter the access code">
+  <div class="gate-brand"><img src="/logo.webp?v=11" alt="Brickable" /></div>
+  <div class="gate-box">
+    <div class="gate-slots" id="gate-slots" aria-live="polite"></div>
+    <div class="gate-bricks" id="gate-bricks"></div>
+    <div class="gate-tools">
+      <button type="button" class="btn btn-ghost" id="gate-del">Delete</button>
+      <button type="button" class="btn btn-primary gate-enter" id="gate-enter">Enter</button>
+    </div>
+    <p class="gate-msg" id="gate-msg"></p>
+  </div>
+</div>
+<script src="/gate.js?v=1"></script>
+</body>
+</html>

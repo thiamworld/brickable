@@ -1,0 +1,35 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+html,body{width:1600px;height:900px;background:#fff;overflow:hidden}
+body{font-family:Inter,sans-serif;color:#111217;position:relative}
+.bar{position:absolute;left:0;right:0;bottom:0;height:14px;background:linear-gradient(90deg,#d0211c 0 38%,#fff 38% 62%,#111217 62%);border-top:1px solid #ececea}
+.left{position:absolute;left:96px;top:84px;width:820px}
+.brand{display:flex;align-items:center;gap:14px;font:800 30px Inter;letter-spacing:-.02em}
+.brand img{width:52px;height:52px}
+.kick{margin-top:120px;font:500 20px "JetBrains Mono";letter-spacing:.14em;text-transform:uppercase;color:#6b6d75}
+.big{margin-top:18px;font:800 130px/0.9 Inter;letter-spacing:-.06em}
+.big span{color:#d0211c}
+.sub{margin-top:28px;font:800 58px/1.05 Inter;letter-spacing:-.035em}
+.sub em{font-style:normal;color:#d0211c}
+.foot{position:absolute;left:96px;bottom:62px;display:flex;gap:12px}
+.chip{font:600 22px Inter;padding:12px 20px;border:1.5px solid #111217;border-radius:999px}
+.chip.r{background:#111217;color:#fff}
+.hero{position:absolute;right:20px;top:60px;width:720px;height:720px;object-fit:contain;clip-path:polygon(0 0,100% 0,100% 100%,31.5% 100%,31.5% 75%,0 75%)}
+.stat{margin-top:44px;display:flex;align-items:center;gap:20px;padding-top:28px;border-top:1.5px solid #ececea;width:520px}
+.stat b{font:800 64px/1 Inter;letter-spacing:-.04em}.stat b span{color:#d0211c}
+.stat i{font:500 17px/1.35 "JetBrains Mono";font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#6b6d75}
+.tag{position:absolute;right:96px;top:96px;font:500 18px "JetBrains Mono";letter-spacing:.1em;text-transform:uppercase;background:#111217;color:#fff;padding:10px 16px;border-radius:8px}
+.tag b{color:#f5c542;font-weight:500}
+</style></head><body>
+<div class="left">
+  <div class="big" style="margin-top:150px;display:flex;align-items:center;gap:26px"><img src="logo.png" alt="" style="width:120px;height:120px">Brickable</div>
+  <div class="sub">The <em>RWA marketplace</em><br>for LEGO.</div>
+  <div class="stat"><b>$12B<span>+</span></b><i>LEGO sales<br>in 2025</i></div>
+</div>
+<img class="hero" src="76210.jpg" alt="">
+<div class="foot"><span class="chip r">brickable.fun</span></div>
+<div class="bar"></div>
+</body></html>

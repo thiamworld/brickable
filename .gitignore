@@ -1,0 +1,13 @@
+node_modules/
+.DS_Store
+.claude/
+data/private/
+.env*
+*.pem
+*.key
+deployed-mainnet.env
+contracts/lib/
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+nestable-*.jpg

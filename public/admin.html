@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>Brickable Admin</title>
+<link rel="icon" href="/favicon.png?v=11" type="image/png" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("bv-theme")||"light"}catch{document.documentElement.dataset.theme="light"}</script>
+<link rel="stylesheet" href="/styles.css?v=120" />
+<style>
+  body { background: var(--bg); }
+  .ad { max-width: 760px; margin: 0 auto; padding: 32px 16px 80px; }
+  .ad-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 28px; }
+  .ad-brand { display: flex; align-items: center; gap: 10px; font: 800 22px var(--font); letter-spacing: -.02em; color: var(--text); text-decoration: none; }
+  .ad-brand img { width: 30px; height: 30px; }
+  .ad-brand small { font: 500 11px var(--mono, monospace); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-left: 4px; }
+  .ad-card { border: 1px solid var(--line); border-radius: 16px; padding: 22px; margin-bottom: 16px; background: var(--card, transparent); }
+  .ad-card h2 { font: 800 19px var(--font); letter-spacing: -.02em; margin: 0 0 4px; }
+  .ad-card > p { color: var(--muted); font-size: 14px; margin: 0 0 16px; line-height: 1.5; }
+  .ad-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+  .ad-f { display: flex; flex-direction: column; gap: 6px; flex: 1 1 160px; min-width: 0; }
+  .ad-f span { font: 500 11px var(--mono, monospace); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .ad-f input, .ad-f select { height: 44px; border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; font: 500 14px var(--font); background: transparent; color: var(--text); min-width: 0; }
+  .ad-f input[readonly] { opacity: .7; }
+  .ad .btn { height: 44px; }
+  .ad-btn { background: #111217; color: #fff; }
+  :root[data-theme="dark"] .ad-btn { background: #f3f2ee; color: #111217; }
+  .ad-btn:disabled { opacity: .4; cursor: not-allowed; }
+  .ad-kv { display: grid; grid-template-columns: 120px 1fr; gap: 8px 14px; font-size: 14px; }
+  .ad-kv dt { color: var(--muted); }
+  .ad-kv dd { margin: 0; font: 500 13px var(--mono, monospace); word-break: break-all; }
+  .ad-kv a { color: inherit; }
+  .ad-steps { list-style: none; padding: 0; margin: 16px 0 0; display: grid; gap: 8px; }
+  .ad-steps li { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+  .ad-steps li::before { content: ""; width: 10px; height: 10px; border-radius: 3px; border: 1.5px solid var(--line); flex: none; }
+  .ad-steps li.run::before { border-color: #d0211c; }
+  .ad-steps li.ok::before { background: #237841; border-color: #237841; }
+  .ad-steps li.ok { color: var(--muted); }
+  .ad-msg { margin-top: 12px; font-size: 14px; min-height: 20px; color: var(--muted); word-break: break-word; }
+  .ad-msg.err { color: #d0211c; }
+  .ad-msg.ok { color: #237841; }
+  .ad-boxes { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+  .ad-boxes th, .ad-boxes td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+  .ad-boxes th { font: 500 11px var(--mono, monospace); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .ad-hide { display: none !important; }
+  @media (max-width: 600px) { .ad-kv { grid-template-columns: 1fr; gap: 2px; } .ad-kv dd { margin-bottom: 8px; } }
+</style>
+</head>
+<body>
+<main class="ad">
+  <header class="ad-head">
+    <a class="ad-brand" href="/"><img src="/logo.webp?v=11" alt="" />Brickable<small>Admin</small></a>
+    <button class="btn ad-btn" id="connect" type="button">Connect wallet</button>
+  </header>
+
+  <section class="ad-card">
+    <h2>Wallet</h2>
+    <p>Every action is signed in your own wallet. Nothing is sent without your confirmation there.</p>
+    <dl class="ad-kv"><dt>Address</dt><dd id="w-addr">Not connected</dd><dt>Network</dt><dd id="w-net">-</dd><dt>Balance</dt><dd id="w-bal">-</dd></dl>
+    <div class="ad-row" style="margin-top:14px"><button class="btn btn-ghost ad-hide" id="switch" type="button">Switch to Robinhood Chain</button></div>
+  </section>
+
+  <section class="ad-card" id="deploy-card">
+    <h2>Deploy contracts</h2>
+    <p>Deploys BrickBox and BrickMarket, then mints the boxes physically in the Brickable treasury. Your wallet becomes admin, treasury operator and fee recipient. 4 signatures.</p>
+    <div class="ad-row">
+      <label class="ad-f"><span>USDG</span><input id="d-usdg" readonly /></label>
+      <label class="ad-f"><span>Fee recipient</span><input id="d-treasury" placeholder="Your wallet" /></label>
+    </div>
+    <ol class="ad-steps" id="d-steps"></ol>
+    <div class="ad-row" style="margin-top:16px"><button class="btn ad-btn" id="deploy" type="button" disabled>Deploy</button></div>
+    <p class="ad-msg" id="d-msg"></p>
+  </section>
+
+  <section class="ad-card">
+    <h2>Contracts</h2>
+    <dl class="ad-kv"><dt>BrickBox</dt><dd id="c-box">-</dd><dt>BrickMarket</dt><dd id="c-mkt">-</dd><dt>Trading fee</dt><dd id="c-fee">-</dd><dt>Market</dt><dd id="c-paused">-</dd></dl>
+    <div class="ad-row" style="margin-top:14px">
+      <label class="ad-f"><span>Load existing BrickBox</span><input id="l-box" placeholder="0x…" /></label>
+      <label class="ad-f"><span>BrickMarket</span><input id="l-mkt" placeholder="0x…" /></label>
+      <button class="btn btn-ghost" id="load" type="button">Load</button>
+    </div>
+  </section>
+
+  <section class="ad-card">
+    <h2>Brickable treasury</h2>
+    <p>Mint a token only once the sealed box is physically in the Brickable treasury, with its serial sticker on it.</p>
+    <div class="ad-row">
+      <label class="ad-f" style="flex-basis:110px"><span>Set number</span><input id="m-set" inputmode="numeric" placeholder="76344" /></label>
+      <label class="ad-f"><span>Serial</span><input id="m-serial" placeholder="BK-76344-3" maxlength="31" /></label>
+      <label class="ad-f" style="flex-basis:150px"><span>Condition</span><select id="m-cond"><option value="0">Mint sealed</option><option value="1">Shelf wear</option><option value="2">Damaged box</option></select></label>
+    </div>
+    <div class="ad-row" style="margin-top:10px">
+      <label class="ad-f"><span>Send token to</span><input id="m-to" placeholder="Your wallet" /></label>
+      <button class="btn ad-btn" id="mint" type="button" disabled>Mint box</button>
+    </div>
+    <p class="ad-msg" id="m-msg"></p>
+    <table class="ad-boxes"><thead><tr><th>#</th><th>Set</th><th>Type</th><th>Serial / USDG</th><th>Holder</th><th>For sale</th></tr></thead><tbody id="boxes"><tr><td colspan="6">-</td></tr></tbody></table>
+  </section>
+
+  <section class="ad-card">
+    <h2>Backed items (users)</h2>
+    <p>Any user can mint a Backed item by locking the set's price in USDG. They own it, can burn it to get exactly that USDG back, or list it higher. No box, no Brickable treasury tag. Brickable only publishes the prices.</p>
+    <div class="ad-row"><button class="btn ad-btn" id="p-sync" type="button" disabled>Publish prices from API</button><span class="ad-msg" id="p-info" style="margin:0;align-self:center"></span></div>
+    <p class="ad-msg" id="p-msg"></p>
+    <table class="ad-boxes"><thead><tr><th>Set</th><th>API price</th><th>On-chain price</th></tr></thead><tbody id="prices"><tr><td colspan="3">-</td></tr></tbody></table>
+    <h2 style="margin-top:18px;font-size:16px">Mint one yourself</h2>
+    <div class="ad-row">
+      <label class="ad-f" style="flex-basis:110px"><span>Set number</span><input id="b-set" inputmode="numeric" placeholder="76210" /></label>
+      <label class="ad-f" style="flex-basis:150px"><span>USDG locked</span><input id="b-amt" readonly placeholder="On-chain price" /></label>
+      <button class="btn ad-btn" id="b-mint" type="button" disabled>Mint backed item</button>
+    </div>
+    <p class="ad-msg" id="b-bal" style="margin-top:8px"></p>
+    <p class="ad-msg" id="b-msg"></p>
+    <h2 style="margin-top:18px;font-size:16px">The real box arrived</h2>
+    <p>For a Backed token you hold yourself: once its real box is in the Brickable treasury, it becomes a Brickable treasury box and the locked USDG comes back to you. Users' tokens can't be converted.</p>
+    <div class="ad-row">
+      <label class="ad-f" style="flex-basis:90px"><span>Token #</span><input id="v-id" inputmode="numeric" placeholder="3" /></label>
+      <label class="ad-f"><span>Serial</span><input id="v-serial" placeholder="BK-76210-1" maxlength="31" /></label>
+      <label class="ad-f" style="flex-basis:150px"><span>Condition</span><select id="v-cond"><option value="0">Mint sealed</option><option value="1">Shelf wear</option><option value="2">Damaged box</option></select></label>
+      <button class="btn ad-btn" id="v-go" type="button" disabled>Convert</button>
+    </div>
+    <p class="ad-msg" id="v-msg"></p>
+  </section>
+
+  <section class="ad-card">
+    <h2>Sell</h2>
+    <p>Put a token you hold on sale in USDG on the marketplace. It stays in your wallet until someone buys it. First time: one extra signature to allow the market.</p>
+    <div class="ad-row">
+      <label class="ad-f" style="flex-basis:90px"><span>Token #</span><input id="l-id" inputmode="numeric" placeholder="1" /></label>
+      <label class="ad-f" style="flex-basis:150px"><span>Price (USDG)</span><input id="l-price" inputmode="decimal" placeholder="149" /></label>
+      <button class="btn ad-btn" id="l-go" type="button" disabled>List for sale</button>
+      <button class="btn btn-ghost" id="l-cancel" type="button" disabled>Remove from sale</button>
+    </div>
+    <p class="ad-msg" id="l-msg"></p>
+  </section>
+
+  <section class="ad-card" id="gc-card" hidden>
+    <h2>Gift cards</h2>
+    <p>Stock of Bitrefill codes for the Brick Gacha. Codes are encrypted on the server and never shown again here. Sign in with your admin wallet first (a free signature, no transaction).</p>
+    <div class="ad-row"><button class="btn ad-btn" id="gc-login" type="button" disabled>Sign in as admin</button><span class="ad-msg" id="gc-who" style="margin:0;align-self:center"></span></div>
+    <div id="gc-form" class="ad-hide" style="margin-top:14px">
+      <div class="ad-row">
+        <label class="ad-f" style="flex-basis:120px"><span>Amount ($)</span><select id="gc-amt"><option>5</option><option selected>10</option><option>20</option><option>50</option><option>100</option><option>250</option><option>500</option></select></label>
+        <label class="ad-f" style="flex-basis:170px"><span>Store</span><select id="gc-region"><option value="amazon-us">Amazon.com (US)</option><option value="amazon-fr">Amazon.fr</option><option value="amazon-de">Amazon.de</option><option value="amazon-uk">Amazon.co.uk</option></select></label>
+      </div>
+      <label class="ad-f" style="margin-top:10px"><span>Codes, one per line (paste straight from Bitrefill)</span><textarea id="gc-codes" rows="6" spellcheck="false" autocomplete="off" style="border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:500 13px var(--mono, monospace);background:transparent;color:var(--text);resize:vertical"></textarea></label>
+      <div class="ad-row" style="margin-top:10px"><button class="btn ad-btn" id="gc-add" type="button">Add codes</button><span class="ad-msg" id="gc-count" style="margin:0;align-self:center"></span></div>
+      <p class="ad-msg" id="gc-msg"></p>
+      <table class="ad-boxes"><thead><tr><th>Store</th><th>Amount</th><th>Available</th><th>Given</th></tr></thead><tbody id="gc-stock"><tr><td colspan="4">-</td></tr></tbody></table>
+    </div>
+  </section>
+
+  <section class="ad-card">
+    <h2>Market settings</h2>
+    <div class="ad-row">
+      <label class="ad-f" style="flex-basis:110px"><span>Fee (%)</span><input id="s-fee" inputmode="decimal" placeholder="2" /></label>
+      <label class="ad-f"><span>Fee recipient</span><input id="s-rcpt" placeholder="0x…" /></label>
+      <button class="btn ad-btn" id="setfee" type="button" disabled>Save fee</button>
+    </div>
+    <div class="ad-row" style="margin-top:10px"><button class="btn btn-ghost" id="pause" type="button" disabled>Pause trading</button><button class="btn btn-ghost" id="redeem-sw" type="button" disabled>Open box deliveries</button><button class="btn btn-ghost" id="esc-go" type="button" disabled>Collect escrow</button></div>
+    <p class="ad-msg" style="margin-top:8px">When you sell a treasury box, the buyer's USDG stays in escrow in the contract. The buyer can return the box for a full refund until deliveries open, and for 7 days after. Then "Collect escrow" sends it to your wallet. Delivering a box also releases its escrow.</p>
+    <p class="ad-msg" style="margin-top:8px">Box deliveries are closed by default: holders can't burn a Brickable treasury box until you open them, once shipping is ready.</p>
+    <p class="ad-msg" id="s-msg"></p>
+  </section>
+</main>
+<script src="/vendor/ethers-6.13.4/ethers.umd.min.js"></script>
+<script src="/admin/admin.js?v=14"></script>
+</body>
+</html>

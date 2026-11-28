@@ -1,0 +1,40 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+html,body{width:1500px;height:600px;background:#111217;overflow:hidden}
+body{font-family:Inter,sans-serif;color:#f3f2ee;position:relative}
+.grid{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1.5px,transparent 1.6px);background-size:34px 34px;-webkit-mask-image:linear-gradient(90deg,transparent 30%,#000 75%);mask-image:linear-gradient(90deg,transparent 30%,#000 75%)}
+.glow{position:absolute;right:0;top:-40px;width:640px;height:640px;border-radius:50%;background:radial-gradient(closest-side,rgba(208,33,28,.75),rgba(208,33,28,.22) 55%,transparent 72%)}
+.bar{position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,#d0211c 0 38%,#f3f2ee 38% 62%,#2a2c34 62%)}
+.brand{position:absolute;left:72px;top:52px;display:flex;align-items:center;gap:12px;font:800 28px Inter;letter-spacing:-.03em}
+.brand img{width:52px;height:52px;margin:-4px -4px -4px -8px}
+.url{position:absolute;left:72px;bottom:44px;font:600 17px Inter;padding:9px 16px;border-radius:999px;background:#f3f2ee;color:#111217}
+.left{position:absolute;left:72px;top:204px;width:900px;z-index:2}
+.title{font:800 84px/0.98 Inter;letter-spacing:-.055em}
+.title em{font-style:normal;color:#ff3b30}
+.kinds{margin-top:34px;display:flex;gap:12px}
+.kind{padding:16px 20px;border:1.5px solid rgba(255,255,255,.16);border-radius:14px;white-space:nowrap;background:rgba(255,255,255,.04)}
+.kind b{display:flex;align-items:center;gap:9px;font:800 21px Inter;letter-spacing:-.02em}
+.kind b i{width:10px;height:10px;border-radius:3px;background:#ff3b30}
+.kind.k2 b i{background:transparent;box-shadow:inset 0 0 0 2px #f3f2ee}
+.kind span{display:block;margin-top:6px;font:500 12px/1.35 "JetBrains Mono";letter-spacing:.1em;text-transform:uppercase;color:#9a9ca6}
+.rh{height:24px;margin:-4px -3px 0 -2px}
+.fwrap{position:absolute;left:975px;top:92px;width:440px;z-index:1}
+.fbox{position:relative;width:400px;height:297px;margin:34px 0 0 0;transform:rotate(-5deg);filter:drop-shadow(-20px 26px 30px rgba(0,0,0,.6))}
+.fbox .front{position:absolute;inset:0;width:100%;height:100%;display:block;outline:1px solid rgba(255,255,255,.18)}
+.fbox .top{position:absolute;left:0;bottom:100%;width:400px;height:28px;background:linear-gradient(90deg,#1b1c22,#2b2d36);transform-origin:bottom left;transform:skewX(-45deg);outline:1px solid rgba(255,255,255,.14)}
+.fbox .side{position:absolute;left:100%;top:0;width:28px;height:297px;background:linear-gradient(180deg,#0c0d11,#15161b);transform-origin:top left;transform:skewY(-45deg);outline:1px solid rgba(255,255,255,.12)}
+.cap{margin-top:46px;padding-left:6px}
+.cap span{font:500 12px "JetBrains Mono";letter-spacing:.12em;text-transform:uppercase;color:#9a9ca6}
+</style></head><body>
+<div class="grid"></div><div class="glow"></div>
+<div class="brand"><img src="logo-white.png" alt="">Brickable</div>
+<div class="left">
+  <div class="title">The <em>RWA marketplace</em><br>for LEGO.</div>
+</div>
+<div class="fwrap"><div class="fbox"><div class="top"></div><div class="side"></div><img class="front" src="box-10179-front.jpg" alt=""></div><div class="cap"><span>Millennium Falcon UCS · 2007 · ≈ $2,500 sealed</span></div></div>
+<span class="url">brickable.fun</span>
+<div class="bar"></div>
+</body></html>

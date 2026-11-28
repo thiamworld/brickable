@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Brickable | Turn LEGO® sets into liquid RWAs</title>
+<meta name="description" content="Brickable unlocks liquidity for LEGO and construction sets. Vaulted, tokenized, tradable on-chain." />
+<meta property="og:title" content="Brickable | Turn LEGO® sets into liquid RWAs" />
+<meta property="og:description" content="Brickable unlocks liquidity for LEGO and construction sets. Vaulted, tokenized, tradable on-chain." />
+<meta property="og:url" content="https://www.brickable.fun/" />
+<meta property="og:type" content="website" />
+<meta property="og:image" content="https://www.brickable.fun/og.png?v=1" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://www.brickable.fun/og.png?v=1" />
+<link rel="icon" href="/favicon.png?v=11" type="image/png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&family=Titan+One&display=swap" rel="stylesheet" />
+<script>try{const t=localStorage.getItem("bv-theme");document.documentElement.dataset.theme=t||"light"}catch{document.documentElement.dataset.theme="light"}</script>
+<link rel="stylesheet" href="styles.css?v=136" />
+<script type="importmap">
+{ "imports": {
+  "three": "/vendor/three-0.170.0/build/three.module.js",
+  "three/addons/": "/vendor/three-0.170.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="logo" href="#home"><img class="logo-img" src="/logo.webp?v=11" alt="" width="24" height="24" />Brickable</a>
+    <nav class="nav-links">
+      <a href="#vault">Market</a>
+      <a href="#rewards">Earn</a>
+      <a href="#about">About</a>
+    </nav>
+    <div class="nav-icons">
+      <a href="#docs/introduction" aria-label="Docs" title="Docs"><img src="icons/docs.webp?v=5" alt="" width="28" height="28" /></a>
+      <a href="https://github.com/thiamworld" target="_blank" rel="noopener" aria-label="Brickable on GitHub" title="GitHub"><img src="icons/github.webp?v=5" alt="" width="28" height="28" /></a>
+      <a href="https://x.com/brickablerwa" target="_blank" rel="noopener" aria-label="Brickable on X" title="@brickablerwa on X"><img src="icons/x.webp?v=5" alt="" width="28" height="28" /></a>
+    </div>
+    <a href="#holdings" class="holdings-btn" aria-label="My holdings" title="My holdings"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="currentColor"><rect x="2.5" y="13.5" width="19" height="7.5" rx="1.6"/><rect x="5" y="15.4" width="14" height="1.2" rx=".6" fill-opacity=".25"/><rect x="4.5" y="11.6" width="3.4" height="2.2" rx=".7"/><rect x="10.3" y="11.6" width="3.4" height="2.2" rx=".7"/><rect x="16.1" y="11.6" width="3.4" height="2.2" rx=".7"/><rect x="6" y="4.8" width="12" height="6.2" rx="1.4" fill-opacity=".55"/><rect x="7.6" y="2.9" width="3" height="2.1" rx=".7" fill-opacity=".55"/><rect x="13.4" y="2.9" width="3" height="2.1" rx=".7" fill-opacity=".55"/></g></svg><i class="h-count" id="h-count" hidden></i><span>My holdings</span></a>
+    <button type="button" id="theme-btn" class="theme-classic tm" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" aria-hidden="true"><mask id="tm-mask"><rect width="24" height="24" fill="#fff"/><circle class="tm-cut" cx="24" cy="4" r="7" fill="#000"/></mask><circle class="tm-core" cx="12" cy="12" r="5" mask="url(#tm-mask)" fill="currentColor"/><g class="tm-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></g></svg></button>
+    <span class="nav-sep" aria-hidden="true"></span>
+    <span class="wallet-wrap"><button type="button" class="btn btn-dark btn-sm wallet-btn" id="wallet-btn">Connect wallet</button></span>
+  </div>
+</header>
+
+<main>
+  <!-- HOME: hero only -->
+  <section id="home" class="view home">
+    <div class="home-pin hero">
+      <div class="hero-copy">
+        <h1><span class="w">Turn LEGO<sup>®</sup> sets</span><br /><span class="w">into <mark>liquid RWAs.</mark></span></h1>
+        <p class="lede"><b>Vaulted, tokenized, tradable.</b> <span class="rh" title="Robinhood Chain"><img src="icons/robinhood.webp?v=3" alt="Robinhood" width="26" height="26" /></span></p>
+      </div>
+      <canvas class="home-canvas" aria-label="A sealed box built from bricks that breaks apart and rebuilds as a coin"></canvas>
+      <ol class="home-steps">
+        <li data-step class="on">Brickable treasury</li>
+        <li data-step>Tokenized</li>
+        <li data-step>Traded</li>
+      </ol>
+      <p class="scroll-hint">Scroll</p>
+    </div>
+  </section>
+
+  <!-- VAULT -->
+  <section id="vault" class="view section" hidden>
+    <div class="section-head">
+      <h2>The market</h2>
+      <p class="sub">Exotic RWAs, one market at a time.</p>
+    </div>
+    <div class="cats" aria-label="Markets">
+        <a class="cat big" href="#market/lego" data-cat="lego"><span class="cat-stage"><img class="cat-heroimg" src="cats/lego-hero.webp" alt="" loading="lazy" /></span><span class="cat-txt"><b class="cat-title">Sealed LEGO sets</b><span class="cat-go">Enter market</span></span></a>
+    </div>
+    <div class="tx">
+      <div class="tx-head"><h3>Last transactions</h3><span class="tx-live"><i></i>Demo feed</span></div>
+      <div class="tx-cols"><span>Item</span><span>Side</span><span>Price</span><span>Wallet</span><span>Time</span></div>
+      <ul class="tx-list" id="tx-list"></ul>
+    </div>
+</section>
+
+  <!-- MARKET (one category) -->
+  <section id="market" class="view section" hidden>
+    <a class="back" href="#vault">All markets</a>
+    <div id="market-lego">
+    <div class="mk" id="mk"></div>
+    <div class="cat-head"><span class="cat-badge">LEGO market</span><h3>Sealed LEGO sets</h3><p>Real sealed boxes in the Brickable treasury, and backed items covered by USDG.</p></div>
+    <div class="stage" hidden>
+      <canvas id="stage3d" aria-label="3D showcase of treasury items"></canvas>
+      <div class="feature" id="feature" aria-live="polite">
+        <div class="f-top"><span id="f-franchise">-</span><span id="f-num"></span></div>
+        <div class="f-name" id="f-name">Loading…</div>
+        <div class="f-row">
+          <div><span class="f-k">Retail</span><span class="f-v" id="f-retail">-</span></div>
+          <div><span class="f-k">Market</span><span class="f-v" id="f-value">-</span></div>
+          <div><span class="f-k">vs retail</span><span class="f-v" id="f-change">-</span></div>
+        </div>
+      </div>
+      <div class="stage-ctrl">
+        <button type="button" id="prev" aria-label="Previous">←</button>
+        <div class="dots" id="dots"></div>
+        <button type="button" id="next" aria-label="Next">→</button>
+      </div>
+    </div>
+    <div class="items" id="items-grid"></div>
+    <div class="money">
+      <div class="money-i"><span class="money-n">1</span><b>Buy</b> <span class="tip" tabindex="0" data-tip="Buy a Brickable treasury box or a backed item at the lowest ask, paid in USDG.">?</span></div>
+      <div class="money-i"><span class="money-n">2</span><b>Mint backed</b> <span class="tip" tabindex="0" data-tip="Lock a set's price in USDG and own a backed item. Burn it anytime to get that USDG back.">?</span></div>
+      <div class="money-i"><span class="money-n">3</span><b>Sell or redeem</b> <span class="tip" tabindex="0" data-tip="List at your own price on the marketplace. A Brickable treasury box is refundable in USDG until deliveries open, then it can be shipped to you.">?</span></div>
+    </div>
+    <div class="table-wrap">
+      <table class="vtable">
+        <thead><tr><th>Set</th><th class="r">In treasury <span class="tip" tabindex="0" data-tip="Real sealed boxes of this set held in the Brickable treasury.">?</span></th><th class="r">Retail <span class="tip" tabindex="0" data-tip="Original store price when the set was released.">?</span></th><th class="r">Market <span class="tip" tabindex="0" data-tip="What a sealed box sells for today on the secondary market.">?</span></th><th class="r">vs retail <span class="tip" tabindex="0" data-tip="Market vs retail. Retired sets usually climb.">?</span></th><th class="r">Value <span class="tip" tabindex="0" data-tip="In treasury × market price. Value of the real boxes held for this set.">?</span></th></tr></thead>
+        <tbody id="vault-rows"></tbody>
+      </table>
+    </div>
+    <p class="note" id="vault-source"></p>
+      </div>
+    <div id="market-generic" hidden>
+      <div class="cat-head"><span class="cat-badge" id="mg-badge"></span><h3 id="mg-title"></h3><p id="mg-lead"></p></div>
+      <div class="stage" id="sn-stage" hidden>
+        <canvas id="stage-sn" aria-label="3D showcase of sneakers"></canvas>
+        <div class="feature" id="sn-feature" aria-live="polite">
+          <div class="f-top"><span id="sn-sub">-</span></div>
+          <div class="f-name" id="sn-name">Loading…</div>
+          <div class="f-row">
+            <div><span class="f-k">Retail</span><span class="f-v" id="sn-retail">-</span></div>
+            <div><span class="f-k">Market</span><span class="f-v" id="sn-value">-</span></div>
+            <div><span class="f-k">Change</span><span class="f-v" id="sn-change">-</span></div>
+          </div>
+        </div>
+        <div class="stage-ctrl"><button type="button" id="sn-prev" aria-label="Previous">←</button><div class="dots" id="sn-dots"></div><button type="button" id="sn-next" aria-label="Next">→</button></div>
+      </div>
+      <div class="items" id="mg-items"></div>
+      <p class="note" id="mg-note"></p>
+    </div>
+  </section>
+
+
+  <!-- HOW -->
+  <section id="how" class="view section" hidden>
+    <div class="section-head"><h2>How it works</h2></div>
+    <div class="steps">
+      <article class="step"><span class="step-num">01</span><h3>Brickable treasury</h3><p>Brickable buys real sealed sets and holds them, each with a serial.</p></article>
+      <article class="step"><span class="step-num">02</span><h3>Tokenize</h3><p>Treasury boxes are tokens backed 1:1 by a real box. Backed items are covered by USDG locked by their owner.</p></article>
+      <article class="step"><span class="step-num">03</span><h3>Trade</h3><p>Buy and sell in USDG, at your price. 2% fee per sale.</p></article>
+    </div>
+  </section>
+
+  <!-- HOLDINGS -->
+  <section id="holdings" class="view section" hidden>
+    <div class="section-head"><h2>My holdings</h2><p class="sub" id="h-sub">Connect a wallet to see your pieces.</p></div>
+    <div class="h-stats" id="h-stats"></div>
+    <div id="h-list" class="h-list"></div>
+  </section>
+
+  <!-- EARN -->
+  <section id="rewards" class="view earn" hidden>
+    <div class="gacha" id="gacha">
+      <div class="gacha-head">
+        <p class="eyebrow">Brick Gacha</p>
+        <h3>Open a pack. Win USDG or a LEGO set.</h3>
+        <p class="gacha-sub">Three packs, published odds. Most pulls pay USDG. The rare pull is a LEGO set funded on Brickable, yours to keep, sell or cash out.</p>
+      </div>
+      <div class="gacha-3d"><canvas id="gacha3d" aria-label="Three brick packs to open"></canvas><div class="g-result" id="g-result" hidden></div></div>
+      <div class="packs" id="packs"></div>
+      <div class="odds gtabs">
+        <div class="gt-bar" role="tablist"><button type="button" role="tab" class="on" aria-selected="true" data-gt="odds">Rarity &amp; odds</button><button type="button" role="tab" aria-selected="false" data-gt="in">In this pack</button><em>79% Common · 20% Uncommon · 1% Rare</em></div>
+        <div class="gt-pane" data-gp="odds">
+          <table class="docs-table odds-table">
+            <thead><tr><th>Rarity</th><th>Chance</th><th>$10 pack</th><th>$50 pack</th><th>$100 pack</th></tr></thead>
+            <tbody id="odds-rows"></tbody>
+          </table>
+          <p class="note" id="odds-note"></p>
+        </div>
+        <div class="gt-pane" data-gp="in" hidden><div id="gin"></div></div>
+      </div>
+      <div class="pulls"><h4>Your last pulls</h4><ul id="pull-list"><li class="empty">No pulls yet.</li></ul></div>
+    </div>
+    <div class="earn-scroll" id="earn-scroll">
+      <div class="earn-pin">
+        <div class="earn-head">
+          <p class="eyebrow">Earn</p>
+          <h2>Win USDG.<br />Or a LEGO set.</h2>
+        </div>
+        <div class="earn-stage" id="earn-stage">
+          <div class="vouchers"><div class="voucher v25" data-i="0"><img src="/logo.webp?v=11" alt="" width="18" height="18" /><b>$25</b><span>USDG</span></div><div class="voucher v25" data-i="1"><img src="/logo.webp?v=11" alt="" width="18" height="18" /><b>$25</b><span>USDG</span></div><div class="voucher v100" data-i="2"><img src="/logo.webp?v=11" alt="" width="18" height="18" /><b>$100</b><span>USDG</span></div><div class="voucher v200" data-i="3"><img src="/logo.webp?v=11" alt="" width="18" height="18" /><b>$200</b><span>USDG</span></div><div class="voucher v100" data-i="4"><img src="/logo.webp?v=11" alt="" width="18" height="18" /><b>$100</b><span>USDG</span></div><div class="voucher v25" data-i="5"><img src="/logo.webp?v=11" alt="" width="18" height="18" /><b>$25</b><span>USDG</span></div><div class="voucher v25" data-i="6"><img src="/logo.webp?v=11" alt="" width="18" height="18" /><b>$25</b><span>USDG</span></div></div>
+          <div class="gcard earn-card" id="earn-card">
+            <div class="gc-shine" aria-hidden="true"></div>
+            <div class="gc-row"><span class="amz-mark sm">USDG</span><span class="gc-kind">Prize pool</span></div>
+            <div class="gc-chip" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="gcard-amt">$500</div>
+            <div class="gc-row gc-bottom"><span class="gc-sub">This week's pool · 7 winners</span><span class="gc-brand"><img src="/logo.webp?v=11" alt="" width="34" height="34" />Brickable</span></div>
+          </div>
+          <p class="earn-legend">1 × $200 · 2 × $100 · 4 × $25</p>
+        </div>
+        <p class="earn-cue">Scroll to open</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO AM I -->
+  <section id="about" class="view section" hidden>
+    <div class="about">
+      <div class="about-mark"><img src="cats/avatar.webp" alt="Thiam as a toy figure" width="560" height="560" /></div>
+      <div>
+        <h2>Hi, I'm Thiam.</h2>
+        <p class="about-lede">I live between Switzerland and France. I studied at an art school in Canada, and I've been building LEGO since I was a kid.</p>
+        <p>I collect more than bricks: art toys, sneakers and other pieces I love. I've also been deep in blockchain for years.</p>
+        <p>I built Brickable because I believe real-world assets are the future, and that future lives on-chain. Collectibles are real, scarce and loved. They deserve real liquidity.</p>
+        <p>LEGO is a huge market, and I think it deserves an on-chain marketplace built for collectors all over the world.</p>
+        <p class="about-sign">2026 is the year RWAs go big. Let's build it brick by brick.</p>
+      </div>
+    </div>
+
+    <div class="project">
+      <figure class="project-photo"><img src="about-stock.jpg" alt="Sealed construction-toy boxes stacked in a storage unit" loading="lazy" /></figure>
+      <div class="project-txt">
+        <p class="eyebrow">Brickable</p>
+        <h2>A liquid market for bricks.</h2>
+        <p>Sealed LEGO and other construction sets hold real value, but selling one takes weeks: photos, listings, shipping, fakes. That value is stuck on shelves.</p>
+        <p>Brickable puts that market on-chain. <b>Brickable treasury boxes</b> are real sealed sets I hold, one token per box, with a serial and a photo. Buy one, sell it, or have it shipped to you.</p>
+        <p><b>Backed items</b> let anyone get a set on-chain right now: lock its price in USDG and the item is yours. Sell it at your price, or burn it to get your USDG back.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOCS -->
+  <section id="docs" class="view section" hidden>
+    <div class="docs"><aside class="docs-nav"></aside><article class="docs-body"></article></div>
+  </section>
+
+  <!-- TOKENOMICS -->
+  <section id="tokenomics" class="view section" hidden>
+    <div class="section-head"><h2>Tokenomics</h2></div>
+    <div class="toko">
+      <div class="donut-wrap">
+        <svg class="donut" viewBox="0 0 200 200" id="donut" role="img" aria-label="Fee split"></svg>
+        <div class="donut-center"><span class="donut-big">2%</span><span class="donut-small">marketplace fee</span></div>
+      </div>
+      <div>
+        <ul class="legend" id="legend"></ul>
+        <div class="toko-cards">
+          <div class="tcard"><span class="tk">Supply</span><span class="tv">1B</span></div>
+          <div class="tcard"><span class="tk">Buy / sell tax</span><span class="tv">0 / 0</span></div>
+          <div class="tcard"><span class="tk">LP</span><span class="tv">Burned</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="view section" hidden>
+    <div class="section-head"><h2>FAQ</h2></div>
+    <div class="faq">
+      <details><summary>What does $LEGO stand for?</summary><p>Liquidity for Exotic Goods On-chain.</p></details>
+      <details><summary>What can I trade?</summary><p>Sealed LEGO sets, as Brickable treasury boxes (real boxes held by Brickable) or backed items (covered by USDG), settled in USDG on Robinhood Chain.</p></details>
+      <details><summary>Brickable treasury vs backed?</summary><p>Brickable treasury boxes are real sealed sets held by Brickable, one token per box, with a serial and a photo. Bought from Brickable, one is refundable in full in USDG until deliveries open, then it can be shipped to you. Backed items are minted by anyone who locks the set's price in USDG: burn one anytime to get exactly that USDG back, or sell it on the marketplace. Only Brickable treasury boxes carry the Brickable treasury tag.</p></details>
+      <details><summary>Where do prices come from?</summary><p>Secondary-market data for new/sealed sets (BrickEconomy). 2026 releases show retail until a market price settles.</p></details>
+      <details><summary>Is Brickable affiliated with LEGO, Pokémon, Marvel or Robinhood?</summary><p>No. Independent community project.</p></details>
+    </div>
+  </section>
+
+  <!-- BUY -->
+  <section id="buy" class="view cta" hidden>
+    <img class="cta-logo" src="/logo.webp?v=11" alt="" width="96" height="96" />
+    <h2>Own a piece of the vault.</h2>
+    <p class="sub acro"><b>$LEGO</b> = <b>L</b>iquidity for <b>E</b>xotic <b>G</b>oods <b>O</b>n-chain</p>
+    <p class="sub"><b>$LEGO</b> = <b>L</b>iquidity for <b>E</b>xotic <b>G</b>oods <b>O</b>n-chain.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#">Buy $LEGO</a>
+      <a class="btn btn-ghost" href="#">Telegram</a>
+      <a class="btn btn-ghost" href="https://x.com/brickablerwa" target="_blank" rel="noopener">X</a>
+    </div>
+    <div class="ca"><span>CA</span><code id="ca-addr">Coming soon</code><button type="button" id="ca-copy">Copy</button></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-brand"><span class="logo"><img class="logo-img" src="/logo.webp?v=11" alt="" width="24" height="24" />Brickable</span>
+    <nav class="footer-links" aria-label="Links">
+      <a href="https://x.com/brickablerwa" target="_blank" rel="noopener">X</a>
+      <a href="https://github.com/thiamworld" target="_blank" rel="noopener">GitHub</a>
+      <a href="#docs/introduction">Docs</a>
+    </nav>
+  </div>
+  <p>Not affiliated with The LEGO Group, The Pokémon Company, Marvel/Disney, Nike or Robinhood. Trademarks and product images belong to their owners and are used only to describe the items listed. Not financial advice.</p>
+</footer>
+
+<div class="modal" id="trade-modal" hidden>
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="tm-name">
+    <button type="button" class="modal-x" data-close aria-label="Close">×</button>
+    <div class="tm-top"><img id="tm-img" src="" alt="" /><div><span class="tm-sub" id="tm-sub"></span><h3 id="tm-name"></h3><span class="tm-price">Box price <b id="tm-price"></b></span></div></div>
+    <div class="tm-side" role="tablist"><button type="button" data-side="buy" class="on">Buy</button><button type="button" data-side="sell">Sell</button></div>
+    <p class="tm-label">How much of the box?</p>
+    <div class="tm-frac"><button type="button" data-f="0.1">10%</button><button type="button" data-f="0.25" class="on">25%</button><button type="button" data-f="0.5">50%</button><button type="button" data-f="1">Full box</button></div>
+    <dl class="tm-sum"><div><dt>Amount</dt><dd id="tm-amt"></dd></div><div><dt>Fee (2%)</dt><dd id="tm-fee"></dd></div><div class="tot"><dt id="tm-tot-l">You pay</dt><dd id="tm-tot"></dd></div></dl>
+    <p class="tm-warn" id="tm-warn"></p>
+    <button type="button" class="btn btn-primary tm-go" id="tm-go">Confirm</button>
+    <p class="tm-demo">Demo mode: no real transaction is sent.</p>
+  </div>
+</div>
+<div class="modal" id="wallet-modal" hidden>
+  <div class="modal-box wm" role="dialog" aria-modal="true" aria-labelledby="wm-t">
+    <button type="button" class="modal-x" data-close aria-label="Close">×</button>
+    <h3 id="wm-t">Connect a wallet</h3>
+    <div class="wm-list">
+      <button type="button" data-w="injected"><span class="wm-ic" style="--c:#f6851b">M</span>MetaMask / browser wallet</button>
+      <button type="button" data-w="demo"><span class="wm-ic" style="--c:#ffcc1a">U</span>Demo wallet</button>
+    </div>
+    <p class="wm-msg" id="wm-msg"></p>
+  </div>
+</div>
+<div class="modal" id="mk-modal" hidden>
+  <div class="modal-box mk-sheet" role="dialog" aria-modal="true" aria-labelledby="mk-name">
+    <button type="button" class="modal-x" data-close aria-label="Close">×</button>
+    <div class="mk-sheet-grid">
+      <div class="mk-sheet-img"><img id="mk-img" src="" alt="" /></div>
+      <div class="mk-sheet-main" id="mk-main"></div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script type="module" src="trade.js?v=48"></script>
+<script type="module">import { initGacha3D } from "./gacha3d.js?v=3"; const c = document.getElementById("gacha3d"); if (c) window.UV_GACHA = initGacha3D(c);</script>
+<script type="module" src="main.js?v=93"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+{
+ "note": "Indicative prices (approximate secondary-market levels), not live quotes.",
+ "sneakers": {
+  "title": "Grail sneakers",
+  "lead": "Deadstock Jordans, never worn, verified and vaulted.",
+  "items": [
+   {
+    "id": "aj1-chicago",
+    "name": "Air Jordan 1 High OG \"Chicago Lost & Found\"",
+    "sub": "2022 · DS · US 9",
+    "retail": 180,
+    "value": 330
+   },
+   {
+    "id": "aj1-mocha",
+    "name": "Air Jordan 1 High \"Travis Scott Mocha\"",
+    "sub": "2019 · DS · US 9",
+    "retail": 175,
+    "value": 1300
+   },
+   {
+    "id": "aj4-blackcat",
+    "name": "Air Jordan 4 \"Black Cat\"",
+    "sub": "2020 · DS · US 9",
+    "retail": 190,
+    "value": 420
+   },
+   {
+    "id": "aj11-concord",
+    "name": "Air Jordan 11 \"Concord\"",
+    "sub": "2018 · DS · US 9",
+    "retail": 220,
+    "value": 340
+   }
+  ]
+ }
+}
